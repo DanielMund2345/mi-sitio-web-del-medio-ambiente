@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <title>Munden_ambiental</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">INICIO</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">MAS INFORMACIÓN</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">UN POCO MÁS</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main">
+      <!-- Vista previa -->
+      <section class="main__home home" id="home">
+        <h1 class="home__title">MUNDENAMBIENTAL</h1>
+        <p class="home__subtitle">🌱Bienvenido a Nuestro Espacio Verde</p>
+      </section>
+      <!-- Acerca de mí -->
+      <section class="main__about about" id="about">
+        <h2 class="about__title">MÁS INFORMACIÓN</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            <strong>¿Por qué es importante el medio ambiente?</strong><br>
+            El medio ambiente es el conjunto de elementos naturales y artificiales que hacen posible la vida en la Tierra. Cuidarlo no es una opción, es una responsabilidad compartida para garantizar un futuro saludable y sostenible.
+            <br><br>
+            <strong>♻️ Acciones para Proteger el Medio Ambiente</strong><br>
+            Aquí algunas prácticas cotidianas que marcan la diferencia:
+            <br><br>
+            <strong>Reduce, reutiliza y recicla:</strong> minimiza residuos y da nueva vida a los materiales.<br>
+            <strong>Ahorra agua y energía:</strong> cierra los grifos, apaga luces innecesarias y usa electrodomésticos eficientes.<br>
+            <strong>Evita el uso de plásticos de un solo uso:</strong> opta por bolsas reutilizables y botellas recargables.<br>
+            <strong>Planta árboles:</strong> ayudan a absorber CO₂ y mejorar la calidad del aire.<br>
+            <strong>Muévete de forma sostenible:</strong> camina, usa bicicleta o transporte público.<br>
+            Puedes encontrar más ideas en esta lista de 100 acciones para cuidar el medio ambiente.
+            <br><br>
+            <strong>📜 Normas Ambientales en el Perú</strong><br>
+            El Perú cuenta con un marco legal sólido para la protección ambiental:
+            <br><br>
+            <strong>Ley General del Ambiente (Ley N.º 28611):</strong> establece los principios y derechos para un ambiente saludable y equilibrado. Puedes consultarla en el portal del SINIA.<br>
+            <strong>Política Nacional del Ambiente:</strong> guía las acciones del Estado en todos los niveles para lograr el desarrollo sostenible.<br>
+            <strong>Normas de calidad ambiental:</strong> regulan el aire, el agua y los residuos sólidos. Más detalles en el sitio del MINAM.
+            <br><br>
+            <strong>🧠 Educación y Conciencia Ambiental</strong><br>
+            Las páginas web son herramientas poderosas para:
+            <br>
+            Difundir información confiable y actualizada.<br>
+            Promover hábitos sostenibles.<br>
+            Fomentar la participación ciudadana a través de campañas, foros y recursos interactivos.
+          </p>
+          <img
+            class="info-block__img"
+            src="{{ url_for('static', filename='img/profile.png') }}"
+            alt="me"
+            width="250"
+            height="250"
+          />
+        </div>
+      </section>
+      <!-- Sección de competencias -->
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">UN POCO MÁS</h2>
+        <form action="/" method="POST">
+          <ul class="skills__list skills-list">
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/discord.png"
+                alt="discord"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_discord" value="SHOW PROJECT">
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/db.webp"
+                alt="SQL"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">Skill info</span>
+              <input class="skill__button" type="submit" name="button_db" value="SHOW PROJECT">
+            </li>
+          </ul>
+        </form>
+        {% if button_discord %}
+        <div class="skills__project project" id="project">
+            <img class="project__img" src="{{ url_for('static', filename = 'img/bot.png')}}" alt="project" width="500">
+            <a class="project__link" href="https://github.com/DanielMund2345/bot-ambiental/blob/cc923ed716184a5d72c2dbb26c449e421a25475c/bot_ambiental">Abierto en GitHub</a>
+        </div>
+        {% endif %}
+        {% if button_db %}
+        <div class="skills__project project" id="project">
+            <img class="project__img" src="{{ url_for('static', filename= 'img/sjdia.png')}}" alt="project" width="500">
+            <a class="project__link" href="https://github.com/DanielMund2345/Eres-una-persona-ecol-gica/tree/254bd36a8cdd8149fe797f493bd589329c349ca3">Abierto en GitHub</a>
+        </div>
+        {% endif %}
+      </section>
+      <!-- Formulario de contacto -->
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">RETROALIMENTACIÓN</h2>
+        <form action="" method="POST" class="feedback__form form">
+          <label for="email">
+            <input type="email" class="form__input" name="email" id="email" placeholder="Ponga aquí su e-mail" required>
+          </label>
+          <label for="text">
+            <textarea name="text" class="form__input" id="text" cols="70" rows="10" required placeholder="Comentario"></textarea>
+          </label>
+          <button class="form__button" type="submit">ENVIAR</button>
+        </form>
+      </section>
+    </main>
+    <!-- Pie de página con enlaces a redes sociales -->
+    <footer>
+    </footer>
+  </body>
+</html>
